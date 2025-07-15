@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rust Pastebin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Rust Pastebin</h1>
+            <p class="subtitle">Create and share your text pastes</p>
+        </header>
+
+        <main>
+            <div id="create-section" class="card">
+                <h2>Create New Paste</h2>
+                <form id="paste-form">
+                    <div class="form-group">
+                        <label for="title">Title <span class="required">*</span></label>
+                        <input type="text" id="title" name="title" required placeholder="Enter paste title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Content <span class="required">*</span></label>
+                        <textarea id="content" name="content" required rows="10" placeholder="Enter your paste content here..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="management-password">Management Password (Optional)</label>
+                        <input type="password" id="management-password" name="management-password" placeholder="Password to delete this paste later">
+                        <small>Leave empty if you don't want password protection</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expires-after">Expires After (Optional)</label>
+                        <input type="number" id="expires-after" name="expires-after" min="1" placeholder="Minutes until expiration">
+                        <small>Leave empty for no expiration</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Paste</button>
+                </form>
+            </div>
+
+            <div id="result-section" class="card hidden">
+                <h2>Paste Created!</h2>
+                <div class="success-message">
+                    <p>Your paste has been created successfully.</p>
+                    <div class="paste-url">
+                        <label>Paste URL:</label>
+                        <div class="url-display">
+                            <input type="text" id="paste-url" readonly>
+                            <button class="btn btn-secondary" onclick="copyToClipboard()">Copy</button>
+                        </div>
+                    </div>
+                    <div class="paste-id">
+                        <label>Paste ID:</label>
+                        <code id="paste-id"></code>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-secondary" onclick="viewPaste()">View Paste</button>
+                        <button class="btn btn-secondary" onclick="createNew()">Create Another</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-section" class="card hidden">
+                <h2>View Paste</h2>
+                <div class="view-controls">
+                    <div class="form-group">
+                        <label for="paste-id-input">Paste ID</label>
+                        <div class="input-group">
+                            <input type="text" id="paste-id-input" placeholder="Enter paste ID">
+                            <button class="btn btn-primary" onclick="loadPaste()">Load</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="password-prompt" class="hidden">
+                    <div class="form-group">
+                        <label for="read-password">Read Password Required</label>
+                        <input type="password" id="read-password" placeholder="Enter password">
+                        <button class="btn btn-primary" onclick="loadPasteWithPassword()">Submit</button>
+                    </div>
+                </div>
+
+                <div id="paste-display" class="hidden">
+                    <div class="paste-header">
+                        <h3 id="display-title"></h3>
+                        <div class="paste-meta">
+                            <span id="display-id"></span>
+                            <span id="display-created"></span>
+                        </div>
+                    </div>
+                    <div class="paste-content">
+                        <pre id="display-content"></pre>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-danger" onclick="deletePaste()" id="delete-btn" style="display: none;">Delete Paste</button>
+                        <button class="btn btn-secondary" onclick="createNew()">Create New</button>
+                    </div>
+                </div>
+
+                <div id="error-message" class="error-message hidden"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
